@@ -38,4 +38,14 @@ entry is submitted. Nothing is submitted with placeholder URLs.
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-`out/POSTS.json` is then byte for byte this directory's `POSTS.json`.
+`out/POSTS.json` is then byte for byte this directory's `POSTS.json`. The
+program also checks the list parses as JSON first, so a broken POSTS.json
+fails loudly here instead of at the gate.
+
+## Validation so far (29 Nov 2026, ~07:45 WIB)
+
+- `main.ts` runs locally and copies POSTS.json byte-identically (exit 0).
+- Kit `check`: license, entrypoint, snapshot, transcripts and authorship pass.
+  Still open until submission: the 4 real post URLs in POSTS.json, the
+  transcript usage rows (attached by the top-level agent when it re-bundles),
+  and the at-submission checks (repo public, owner file, commit in repo).
