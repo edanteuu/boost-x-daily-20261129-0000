@@ -1,7 +1,10 @@
 # Boost make.fun's newest posts on X — entry for @edanteuu
 
-Bounty: `boost-x-daily-20261129-0000` — "Boost make.fun's newest posts on X", $100
-total, top 50 paid. Deadline **Sat 29 Nov 2026 13:00 WIB (06:00 UTC)**.
+[![make.fun · boost-x-daily-20261129-0000](https://make.fun/badge/boost-x-daily-20261129-0000.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+[![rank](https://make.fun/badge/boost-x-daily-20261129-0000/edanteuu/boost-x-daily-20261129-0000/rank.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+[![reward](https://make.fun/badge/boost-x-daily-20261129-0000/edanteuu/boost-x-daily-20261129-0000/reward.svg)](https://make.fun/bounty/boost-x-daily-20261129-0000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-0000)
+
+Bounty: [Boost make.fun's newest posts on X](https://make.fun/bounty/boost-x-daily-20261129-0000) (`boost-x-daily-20261129-0000`) — $100 total, top 50 paid. Deadline **Sat 29 Nov 2026 13:00 WIB (06:00 UTC)**.
 Score = 2 points per repost + 2 per quote + 1 per like across your posts.
 
 ## What this repo is
@@ -25,12 +28,9 @@ Full draft texts + posting steps: see `DRAFTS-FOR-USER.md`.
 
 ## Status
 
-`POSTS.json` still holds the starter placeholder: the 4 quote posts must be
-published on X from @URSAprotocol first (Muse cannot post to X from its own
-browser — x.com returns 403 there and the user's own Chrome must not be used
-without a fresh go-ahead). As soon as the user posts the 4 quotes and shares
-their URLs, `POSTS.json` is updated with the real addresses, pushed, and the
-entry is submitted. Nothing is submitted with placeholder URLs.
+All 4 quote posts are published on X from @URSAprotocol and verified (each
+quotes its intended @makefunai pool post, text matches the draft exactly).
+`POSTS.json` holds their real addresses and the entry is submitted.
 
 ## Run it locally
 
