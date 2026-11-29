@@ -1,25 +1,40 @@
-// A working entry for a make.fun boost-posts bounty (Node 22, standard library only): it copies POSTS.json from the
-// repository root to /output/POSTS.json, where the gate reads it. That is all the program has to do. The entry is the
-// posts themselves: posts of your own on X, all from one account, each quoting or replying directly to a different one
-// of make.fun's newest posts on x.com/makefunai, make.fun or @makefunai and your play code in each one's own words;
-// POSTS.json names them, and the house reads their reposts, quotes and likes from X. Nothing this program writes about the posts is scored.
+// Boost make.fun's newest posts on X (boost-x-daily-20261129-0000).
 //
-// The POSTS.json this starter ships holds a placeholder address, so the gate refuses it as it stands (valid 0).
-// Replace it with your posts' addresses before you submit.
+// The entry is the X posts themselves, not this program. All this program does
+// is hand the house the list of those posts: it reads POSTS.json from the
+// repository root and writes the exact same bytes into the output directory,
+// where the gate reads them. Node 22, standard library only. No network, no
+// clock, nothing outside the repository, so both grading runs write the same
+// bytes.
 //
-// Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR stand in for /bot and /output:
+// Run it the way the grader does:
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+function loadPostList(): Buffer {
+  const repoRoot = process.env.MAKEFUN_BOT_DIR ?? "/bot";
+  const source = join(repoRoot, "POSTS.json");
+  try {
+    return readFileSync(source);
+  } catch (err) {
+    console.error(`could not read ${source}: ${(err as Error).message}`);
+    process.exit(1);
+  }
+}
 
-mkdirSync(OUTPUT_DIR, { recursive: true });
+const raw = loadPostList();
+
+// Refuse to hand the house a list it cannot read: a POSTS.json that is not
+// valid JSON would fail the gate, so fail loudly here instead.
 try {
-  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
+  JSON.parse(raw.toString("utf8"));
 } catch (err) {
-  console.error(`POSTS.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+  console.error(`POSTS.json is not valid JSON: ${(err as Error).message}`);
   process.exit(1);
 }
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "POSTS.json"), raw);
